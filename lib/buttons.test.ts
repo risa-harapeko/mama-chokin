@@ -3,6 +3,7 @@ import {
   ADD_BUTTON_ERROR_MESSAGES,
   addButton,
   createId,
+  groupByCategory,
   removeButton,
   SEED_BUTTONS,
   sortByCategory,
@@ -127,6 +128,23 @@ describe("一覧の並び順", () => {
     ];
     expect(sortByCategory(buttons).map((b) => b.id)).toEqual(["s2", "s1", "w", "p"]);
     expect(buttons[0].id).toBe("p");
+  });
+});
+
+describe("分類ごとのまとまり", () => {
+  it("分類順に並べ、ボタンが0個の分類は出さない", () => {
+    const groups = groupByCategory([
+      { id: "p", name: "子育て", category: "parenting" },
+      { id: "s", name: "学び", category: "study" },
+    ]);
+    expect(groups.map((g) => [g.label, g.buttons.map((b) => b.id)])).toEqual([
+      ["学び", ["s"]],
+      ["子育て", ["p"]],
+    ]);
+  });
+
+  it("ボタンが無ければ空", () => {
+    expect(groupByCategory([])).toEqual([]);
   });
 });
 

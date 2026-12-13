@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  dateOfKey,
   dayKey,
   formatDayLabel,
   formatTime,
@@ -45,8 +46,14 @@ describe("表示用の文字", () => {
     expect(formatTime(at(2026, 12, 14, 21, 5))).toBe("21:05");
   });
 
+  it("dayKey を日時に戻すと、同じ日になる", () => {
+    for (const key of ["2026-12-13", "2026-12-14", "2027-01-01"]) {
+      expect(dayKey(dateOfKey(key))).toBe(key);
+    }
+  });
+
   it.each([
-    ["月曜 3:59 は前の週", at(2026, 12, 14, 3, 59), "12/7（月）〜 12/13（日）"],
+    ["月曜 3:59 は前の週",at(2026, 12, 14, 3, 59), "12/7（月）〜 12/13（日）"],
     ["月曜 4:00 は新しい週", at(2026, 12, 14, 4, 0), "12/14（月）〜 12/20（日）"],
     ["年をまたぐ週", at(2027, 1, 1, 12, 0), "12/28（月）〜 1/3（日）"],
   ])("今週の期間：%s", (_name, date, label) => {

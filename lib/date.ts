@@ -10,14 +10,14 @@ function toKey(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-// 時刻を持たない日付として扱うため、正午にしておく
-function fromKey(key: string): Date {
+/** dayKey を日時に戻す。4時の区切りに掛からないように、正午にする */
+export function dateOfKey(key: string): Date {
   const [year, month, day] = key.split("-").map(Number);
   return new Date(year, month - 1, day, 12);
 }
 
 function addDays(key: string, days: number): string {
-  const date = fromKey(key);
+  const date = dateOfKey(key);
   date.setDate(date.getDate() + days);
   return toKey(date);
 }
@@ -30,13 +30,13 @@ export function dayKey(date: Date): string {
 
 /** その日が属する週の月曜日。dayKey() を通した日を渡す */
 export function weekStartKey(key: string): string {
-  const daysFromMonday = (fromKey(key).getDay() + 6) % 7;
+  const daysFromMonday = (dateOfKey(key).getDay() + 6) % 7;
   return addDays(key, -daysFromMonday);
 }
 
 /** 例：12/13（日） */
 export function formatDayLabel(key: string): string {
-  const date = fromKey(key);
+  const date = dateOfKey(key);
   return `${date.getMonth() + 1}/${date.getDate()}（${WEEKDAYS[date.getDay()]}）`;
 }
 

@@ -2,6 +2,7 @@
 
 // 画面と localStorage をつなぐ。判断は storage.ts に任せる
 import { useSyncExternalStore } from "react";
+import { dayKey } from "./date";
 import {
   afterLoad,
   afterSave,
@@ -52,6 +53,15 @@ export function updateAppData(change: (data: AppData) => AppData) {
   const result = updateData(browserStorage, change);
   publish(afterSave(view, result));
   return result;
+}
+
+/** 今日（4時区切り）。操作した時と画面に戻った時に判定し直す。タイマーは使わない */
+export function useToday(): string | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => dayKey(new Date()),
+    () => null,
+  );
 }
 
 export function useAppData(): ViewState {

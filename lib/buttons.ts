@@ -49,11 +49,18 @@ export function addButton(
   return { ok: true, buttons: [...buttons, { id, name, category }] };
 }
 
+/** 分類ごとのまとまり。ボタンが0個の分類は入れない。中は登録順 */
+export function groupByCategory(buttons: Button[]) {
+  return CATEGORIES.map(({ id, label }) => ({
+    id,
+    label,
+    buttons: buttons.filter((button) => button.category === id),
+  })).filter((group) => group.buttons.length > 0);
+}
+
 /** 分類順に並べる。同じ分類の中は登録順のまま */
 export function sortByCategory(buttons: Button[]): Button[] {
-  return CATEGORIES.flatMap(({ id }) =>
-    buttons.filter((button) => button.category === id),
-  );
+  return groupByCategory(buttons).flatMap((group) => group.buttons);
 }
 
 export function removeButton(buttons: Button[], id: string): Button[] {
