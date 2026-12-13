@@ -59,12 +59,14 @@ function RecordButtons({ buttons }: { buttons: Button[] }) {
     return (
       <p className="mt-4 rounded-2xl border border-line bg-white p-4 text-sm">
         ボタンがありません。
+        {/* 文の中のリンクでも押しやすいように、上下に余白を足して高さ44pxにする */}
         <Link
           href="/buttons"
-          className="flex min-h-11 items-center font-bold text-main underline"
+          className="-my-3 inline-block py-3 font-bold text-main underline"
         >
-          「よくやることを登録」で追加する
+          「よくやること」
         </Link>
+        で追加してください
       </p>
     );
   }
