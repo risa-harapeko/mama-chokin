@@ -2,6 +2,8 @@
 
 できたことをボタン1つでコインとして貯めて、今週を振り返るアプリです。
 
+**公開 URL**：https://mama-chokin.vercel.app/
+
 ## 誰のためのアプリか
 
 学びや副業と子育てをしていて、進んでいる実感が持てないママのためのアプリです。
@@ -49,3 +51,4 @@
 - Vitest
 - ESLint
 - 書体：Zen Maru Gothic（next/font で読み込み）
+- Vercel（公開先）
