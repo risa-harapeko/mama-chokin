@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* 色は docs/design-image.png に合わせた近い値 */
+@theme {
+  --color-paper: #fff7e9;
+  --color-line: #f0dfc0;
+  --color-field: #9a8f80;
+  --color-ink: #2f2a24;
+  --color-sub: #5f574e;
+  --color-main: #1f4d45;
+
+  --color-study: #1f5c8b;
+  --color-study-bg: #e5f1f9;
+  --color-side: #8f4507;
+  --color-side-bg: #fcead9;
+  --color-parenting: #6b3f8f;
+  --color-parenting-bg: #f2e9f8;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}

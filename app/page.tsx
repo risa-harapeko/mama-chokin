@@ -1,7 +1,10 @@
-export default function Home() {
+import PageHeader from "@/components/PageHeader";
+
+export default function SavePage() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <PageHeader
+      title="できた貯金箱"
+      description="できたら押すと、コインが貯まります"
+    />
   );
 }
