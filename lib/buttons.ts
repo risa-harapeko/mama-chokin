@@ -1,0 +1,46 @@
+import type { Button, Category } from "./types";
+
+export const MAX_BUTTONS = 12;
+export const MAX_NAME_LENGTH = 20;
+
+/** 保存データがまだ無い初回だけ入れる見本 */
+export const SEED_BUTTONS: Button[] = [
+  { id: "seed-study", name: "講座を15分", category: "study" },
+  { id: "seed-side", name: "発信を1つ", category: "side" },
+  { id: "seed-parenting", name: "怒らず声をかけた", category: "parenting" },
+];
+
+export type AddButtonError = "empty" | "tooLong" | "duplicate" | "full";
+
+export type AddButtonResult =
+  | { ok: true; buttons: Button[] }
+  | { ok: false; error: AddButtonError };
+
+// crypto.randomUUID は http で開いたスマホでは使えないため、時刻と乱数で作る
+export function createId(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function addButton(
+  buttons: Button[],
+  category: Category,
+  input: string,
+  id: string,
+): AddButtonResult {
+  const name = input.trim();
+  const fail = (error: AddButtonError) => ({ ok: false, error }) as const;
+
+  if (name === "") return fail("empty");
+  // 絵文字も1文字と数えられるように、length ではなく [...name] を使う
+  if ([...name].length > MAX_NAME_LENGTH) return fail("tooLong");
+  if (buttons.some((b) => b.category === category && b.name === name)) {
+    return fail("duplicate");
+  }
+  if (buttons.length >= MAX_BUTTONS) return fail("full");
+
+  return { ok: true, buttons: [...buttons, { id, name, category }] };
+}
+
+export function removeButton(buttons: Button[], id: string): Button[] {
+  return buttons.filter((button) => button.id !== id);
+}
