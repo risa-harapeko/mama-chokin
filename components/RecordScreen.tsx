@@ -2,10 +2,16 @@
 
 import Link from "next/link";
 import CategoryBadge from "@/components/CategoryBadge";
+import PigCard from "@/components/PigCard";
 import StorageNotice from "@/components/StorageNotice";
 import { createId, groupByCategory } from "@/lib/buttons";
 import { dateOfKey, formatTime } from "@/lib/date";
-import { addRecord, removeRecord, todayRecords } from "@/lib/records";
+import {
+  addRecord,
+  removeRecord,
+  todayRecords,
+  weekRecords,
+} from "@/lib/records";
 import type { Button, Category, DoneRecord } from "@/lib/types";
 import { updateAppData, useAppData, useToday } from "@/lib/useAppData";
 
@@ -29,12 +35,18 @@ export default function RecordScreen() {
   if (state.status !== "ok" || !today) return <StorageNotice state={state} />;
 
   const { buttons, records } = state.data;
+  const now = dateOfKey(today);
+  const todays = todayRecords(records, now);
 
   return (
     <>
       <StorageNotice state={state} />
+      <PigCard
+        count={weekRecords(records, now).length}
+        note={`今日 ${todays.length}枚`}
+      />
       <RecordButtons buttons={buttons} />
-      <TodayList records={todayRecords(records, dateOfKey(today))} />
+      <TodayList records={todays} />
       <p className="mt-8 text-xs text-sub">
         記録はこの端末だけに保存されます。ブラウザのデータ削除や機種変更で消えることがあります
       </p>
