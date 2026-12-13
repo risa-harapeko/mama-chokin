@@ -1,34 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# できた貯金箱
 
-## Getting Started
+できたことをボタン1つでコインとして貯めて、今週を振り返るアプリです。
 
-First, run the development server:
+## 誰のためのアプリか
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+学びや副業と子育てをしていて、進んでいる実感が持てないママのためのアプリです。
+「今日も何も進まなかった」と感じる日にも、やったことが形に残るようにしました。
+できた直後でも、寝る前にまとめてでも、スマホを片手で操作して記録できます。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 画面
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 貯める | 振り返る | よくやることを登録 |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/save.png" alt="貯める画面" width="250"> | <img src="docs/screenshots/week.png" alt="振り返る画面" width="250"> | <img src="docs/screenshots/buttons.png" alt="よくやることを登録する画面" width="250"> |
 
-## Learn More
+## できること
 
-To learn more about Next.js, take a look at the following resources:
+- ボタンを1回押すと、すぐ1件記録して、貯金箱にコインが1枚貯まる
+- 今週の枚数と、今日の枚数を見る
+- 今日の記録を、新しい順に時刻つきで見て、1件ずつ削除する
+- 今週の記録を、日ごとに振り返る
+- よくやることを、学び・副業・子育ての分類で登録する（12個まで）
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 使い方
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **貯める**：できたことのボタンを押します。同じボタンは何回でも押せます。
+2. **振り返る**：今週の合計と、日ごとの中身を見ます。
+3. **よくやること**：分類を選び、名前（20文字まで）を入れて追加します。削除しても、貯めた記録は残ります。
 
-## Deploy on Vercel
+最初は、見本のボタンが3つ入っています。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 1日の区切りは午前4時です（3:59までは前の日として数えます）
+- 週は月曜始まりです。月曜の区切りで貯金箱は空になります（記録は残ります）
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## データの保存について
+
+記録とボタンは、**お使いの端末のブラウザの中だけ**に保存されます。
+ログインはなく、記録を外に送ることもありません。
+
+そのため、ブラウザのデータ削除や機種変更で消えることがあります。
+
+## 技術スタック
+
+- [Next.js](https://nextjs.org)（App Router）
+- React
+- TypeScript
+- Tailwind CSS
+- Vitest
+- ESLint
+- 書体：Zen Maru Gothic（next/font で読み込み）
