@@ -13,6 +13,13 @@ export type Button = {
   category: Category;
 };
 
+/** localStorage に保存する中身 */
+export type AppData = {
+  version: 1;
+  buttons: Button[];
+  records: DoneRecord[];
+};
+
 export type DoneRecord = {
   id: string;
   /** 記録した日時（ミリ秒） */
