@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { addButton, createId, removeButton, SEED_BUTTONS } from "./buttons";
+import {
+  ADD_BUTTON_ERROR_MESSAGES,
+  addButton,
+  createId,
+  removeButton,
+  SEED_BUTTONS,
+  sortByCategory,
+} from "./buttons";
 import { addRecord } from "./records";
 import type { Button } from "./types";
 
@@ -96,6 +103,30 @@ describe("ボタンを削除する", () => {
     const records = addRecord([], target, new Date(2026, 11, 14, 10), "r1");
     expect(removeButton([target], "b1")).toEqual([]);
     expect(records[0].name).toBe("読書");
+  });
+});
+
+describe("追加できない時の理由", () => {
+  it("要件定義書の4つの文言", () => {
+    expect(ADD_BUTTON_ERROR_MESSAGES).toEqual({
+      empty: "名前を入力してください",
+      tooLong: "20文字までです",
+      duplicate: "同じ分類に同じ名前があります",
+      full: "ボタンは12個までです",
+    });
+  });
+});
+
+describe("一覧の並び順", () => {
+  it("分類順（学び・副業・子育て）で、同じ分類は登録順。元の一覧は変えない", () => {
+    const buttons: Button[] = [
+      { id: "p", name: "子育て", category: "parenting" },
+      { id: "s2", name: "あと", category: "study" },
+      { id: "w", name: "副業", category: "side" },
+      { id: "s1", name: "さき", category: "study" },
+    ];
+    expect(sortByCategory(buttons).map((b) => b.id)).toEqual(["s2", "s1", "w", "p"]);
+    expect(buttons[0].id).toBe("p");
   });
 });
 

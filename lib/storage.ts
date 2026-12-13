@@ -18,7 +18,30 @@ export type LoadResult =
   | { status: "corrupt" }
   | { status: "unavailable" };
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
+/** 画面に出す状態。saveFailed は、直前の保存に失敗したこと */
+export type ViewState =
+  | { status: "loading" }
+  | { status: "ok"; data: AppData; saveFailed: boolean }
+  | { status: "corrupt" }
+  | { status: "unavailable" };
+
+/** 読み込んだ後の状態。読めただけでは、保存の失敗は消さない */
+export function afterLoad(previous: ViewState, result: LoadResult): ViewState {
+  if (result.status !== "ok") return result;
+  const saveFailed = previous.status === "ok" && previous.saveFailed;
+  return { ...result, saveFailed };
+}
+
+/** 保存した後の状態。失敗した時は前の中身を出し続ける（枚数を増やさない） */
+export function afterSave(previous: ViewState, result: LoadResult): ViewState {
+  if (result.status === "ok") return { ...result, saveFailed: false };
+  if (result.status === "unavailable" && previous.status === "ok") {
+    return { ...previous, saveFailed: true };
+  }
+  return result;
+}
+
+const isObject =(value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
 // ボタンと記録に共通する項目

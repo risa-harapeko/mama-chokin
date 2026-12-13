@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { removeButton, SEED_BUTTONS } from "./buttons";
-import { loadData, parseData, STORAGE_KEY, updateData } from "./storage";
+import {
+  afterLoad,
+  afterSave,
+  loadData,
+  parseData,
+  STORAGE_KEY,
+  updateData,
+} from "./storage";
 import type { AppData } from "./types";
 
 function fakeStorage(initial: string | null = null) {
@@ -95,6 +102,47 @@ describe("最初の読み込み", () => {
       status: "ok",
       data: { version: 1, buttons: [], records: [] },
     });
+  });
+});
+
+describe("画面に出す状態", () => {
+  const shown = { status: "ok", data, saveFailed: false } as const;
+  const failed = { status: "ok", data, saveFailed: true } as const;
+  const newer: AppData = { ...data, records: [] };
+
+  it("読み込めた場合はそのまま出す", () => {
+    expect(afterLoad({ status: "loading" }, { status: "ok", data })).toEqual(shown);
+  });
+
+  it("保存に成功したら、新しい中身にして失敗の表示を消す", () => {
+    expect(afterSave(failed, { status: "ok", data: newer })).toEqual({
+      status: "ok",
+      data: newer,
+      saveFailed: false,
+    });
+  });
+
+  it("保存に失敗したら、前の中身のまま失敗を知らせる", () => {
+    expect(afterSave(shown, { status: "unavailable" })).toEqual(failed);
+  });
+
+  it("読み直せただけでは、失敗の表示を消さない", () => {
+    expect(afterLoad(failed, { status: "ok", data: newer })).toEqual({
+      status: "ok",
+      data: newer,
+      saveFailed: true,
+    });
+  });
+
+  it("最初から読めない場合は unavailable", () => {
+    expect(afterLoad({ status: "loading" }, { status: "unavailable" })).toEqual({
+      status: "unavailable",
+    });
+  });
+
+  it("壊れていた場合は、前の中身を出さない", () => {
+    expect(afterSave(shown, { status: "corrupt" })).toEqual({ status: "corrupt" });
+    expect(afterLoad(shown, { status: "corrupt" })).toEqual({ status: "corrupt" });
   });
 });
 

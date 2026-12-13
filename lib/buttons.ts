@@ -1,4 +1,4 @@
-import type { Button, Category } from "./types";
+import { CATEGORIES, type Button, type Category } from "./types";
 
 export const MAX_BUTTONS = 12;
 export const MAX_NAME_LENGTH = 20;
@@ -11,6 +11,14 @@ export const SEED_BUTTONS: Button[] = [
 ];
 
 export type AddButtonError = "empty" | "tooLong" | "duplicate" | "full";
+
+/** 追加できない時に表示する理由（requirements.md 4.3） */
+export const ADD_BUTTON_ERROR_MESSAGES: Record<AddButtonError, string> = {
+  empty: "名前を入力してください",
+  tooLong: `${MAX_NAME_LENGTH}文字までです`,
+  duplicate: "同じ分類に同じ名前があります",
+  full: `ボタンは${MAX_BUTTONS}個までです`,
+};
 
 export type AddButtonResult =
   | { ok: true; buttons: Button[] }
@@ -39,6 +47,13 @@ export function addButton(
   if (buttons.length >= MAX_BUTTONS) return fail("full");
 
   return { ok: true, buttons: [...buttons, { id, name, category }] };
+}
+
+/** 分類順に並べる。同じ分類の中は登録順のまま */
+export function sortByCategory(buttons: Button[]): Button[] {
+  return CATEGORIES.flatMap(({ id }) =>
+    buttons.filter((button) => button.category === id),
+  );
 }
 
 export function removeButton(buttons: Button[], id: string): Button[] {
